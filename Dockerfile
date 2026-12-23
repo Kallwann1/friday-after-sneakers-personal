@@ -26,8 +26,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/000-default.conf \
-    && sed -i 's/^Listen .*/Listen 7860/' /etc/apache2/ports.conf \
-    && sed -i 's/<VirtualHost \*:[0-9]*>/<VirtualHost *:7860>/' /etc/apache2/sites-available/000-default.conf \
+    && sed -i 's/^Listen .*/Listen 3000/' /etc/apache2/ports.conf \
+    && sed -i 's/<VirtualHost \*:[0-9]*>/<VirtualHost *:3000>/' /etc/apache2/sites-available/000-default.conf \
     && sed -i 's|ErrorLog .*|ErrorLog /dev/stderr|' /etc/apache2/sites-available/000-default.conf \
     && sed -i 's|CustomLog .*|CustomLog /dev/stdout combined|' /etc/apache2/sites-available/000-default.conf \
     && printf 'ServerName localhost\n<Directory /var/www/html/public>\n\tAllowOverride All\n\tRequire all granted\n</Directory>\n' > /etc/apache2/conf-available/laravel.conf \
@@ -51,6 +51,6 @@ RUN composer dump-autoload --optimize --no-dev --no-interaction \
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
 
-EXPOSE 7860
+EXPOSE 3000
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

@@ -32,4 +32,8 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
+LISTEN_PORT="${PORT:-3000}"
+sed -i "s/^Listen .*/Listen ${LISTEN_PORT}/" /etc/apache2/ports.conf
+sed -i "s/<VirtualHost \*:[0-9]*>/<VirtualHost *:${LISTEN_PORT}>/" /etc/apache2/sites-available/000-default.conf
+
 exec apache2-foreground
